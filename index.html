@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تطبيق إدارة مهام المحاماة | ديمو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1a2942',
+                        gold: '#d4af37',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f4f6f8; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="text-slate-800 pb-20 md:pb-0 md:flex">
+
+    <!-- Mobile Header -->
+    <header class="bg-navy text-white p-4 sticky top-0 z-50 shadow-md md:hidden flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-gold/20 p-1.5 rounded">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+            </div>
+            <h1 class="font-bold text-lg">مكتب العدالة</h1>
+        </div>
+        <div class="w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center border border-slate-600">
+            <span class="text-xs font-bold">ل.م</span>
+        </div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex flex-col w-64 bg-navy text-white h-screen sticky top-0 shadow-xl">
+        <div class="p-6 flex items-center gap-3 border-b border-white/10">
+            <div class="bg-gold/20 p-2 rounded">
+                <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl">مكتب العدالة</h1>
+                <p class="text-xs text-slate-400">للمحاماة والاستشارات</p>
+            </div>
+        </div>
+        <nav class="flex-1 py-6 space-y-2 px-4">
+            <a href="#" class="flex items-center gap-3 bg-white/10 text-gold px-4 py-3 rounded-xl font-bold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                الرئيسية
+            </a>
+            <a href="#" class="flex items-center gap-3 text-slate-300 hover:bg-white/5 hover:text-white px-4 py-3 rounded-xl font-semibold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                المهام اليومية
+            </a>
+            <a href="#" class="flex items-center gap-3 text-slate-300 hover:bg-white/5 hover:text-white px-4 py-3 rounded-xl font-semibold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                أجندة الجلسات
+            </a>
+            <a href="#" class="flex items-center gap-3 text-slate-300 hover:bg-white/5 hover:text-white px-4 py-3 rounded-xl font-semibold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                الموكلين والقضايا
+            </a>
+            <a href="#" class="flex items-center gap-3 text-gold hover:bg-white/5 px-4 py-3 rounded-xl font-bold transition-colors relative overflow-hidden group mt-4 border border-gold/20">
+                <div class="absolute inset-0 bg-gradient-to-r from-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <svg class="w-5 h-5 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                المساعد الذكي (AI)
+                <span class="absolute left-2 top-3 flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                </span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+        
+        <!-- Welcome & Date -->
+        <div class="mb-6 flex justify-between items-end">
+            <div>
+                <h2 class="text-2xl font-bold text-navy mb-1">صباح الخير، أ. لؤي</h2>
+                <p class="text-sm text-slate-500">اليوم: الأربعاء، 22 أبريل 2026</p>
+            </div>
+            <button class="hidden md:flex bg-navy hover:bg-navy/90 text-white px-5 py-2.5 rounded-lg font-bold items-center gap-2 transition-colors shadow-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                مهمة / جلسة جديدة
+            </button>
+        </div>
+
+        <!-- Quick Stats Overview -->
+        <div class="grid grid-cols-3 gap-3 md:gap-6 mb-8">
+            <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-right relative overflow-hidden">
+                <div class="absolute -left-4 -bottom-4 w-16 h-16 bg-red-50 rounded-full"></div>
+                <p class="text-xs md:text-sm font-bold text-slate-500 mb-2 relative z-10">جلسات اليوم</p>
+                <p class="text-2xl md:text-4xl font-black text-red-600 relative z-10">2</p>
+            </div>
+            <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-right relative overflow-hidden">
+                <div class="absolute -left-4 -bottom-4 w-16 h-16 bg-gold/10 rounded-full"></div>
+                <p class="text-xs md:text-sm font-bold text-slate-500 mb-2 relative z-10">مهام عاجلة</p>
+                <p class="text-2xl md:text-4xl font-black text-gold relative z-10">5</p>
+            </div>
+            <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-right relative overflow-hidden">
+                <div class="absolute -left-4 -bottom-4 w-16 h-16 bg-navy/5 rounded-full"></div>
+                <p class="text-xs md:text-sm font-bold text-slate-500 mb-2 relative z-10">قضايا نشطة</p>
+                <p class="text-2xl md:text-4xl font-black text-navy relative z-10">14</p>
+            </div>
+        </div>
+
+        <!-- AI Assistant Banner (The Hook) -->
+        <div class="mb-8 bg-gradient-to-l from-navy to-indigo-900 rounded-2xl shadow-xl relative overflow-hidden border border-indigo-500/30">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gold rounded-full mix-blend-multiply filter blur-3xl opacity-10 pointer-events-none"></div>
+            <div class="p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 relative z-10">
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-gold/20 text-gold px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-gold/30">ميزة حصرية للمكتب</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2 flex items-center gap-2">
+                        المساعد القانوني الذكي <span class="text-gold">(AI)</span>
+                    </h3>
+                    <p class="text-sm text-indigo-200 mb-5 leading-relaxed">
+                        ارفع ملف تحقيقات القضية، وسيقوم النظام فوراً باستخراج التسلسل الزمني، التناقضات في أقوال الشهود، وصياغة المسودة الأولى لدفاعك.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="bg-gold text-navy font-black px-5 py-2.5 rounded-lg text-sm hover:bg-yellow-400 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            رفع وتحليل قضية (PDF)
+                        </button>
+                        <button class="bg-white/10 text-white border border-white/20 font-bold px-5 py-2.5 rounded-lg text-sm hover:bg-white/20 transition-colors flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            صياغة عريضة دعوى
+                        </button>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3 bg-black/40 rounded-xl p-4 border border-white/10 shadow-inner">
+                    <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_#4ade80]"></span>
+                            <span class="text-[10px] font-bold text-green-400 tracking-wider">محاكي التحليل المباشر</span>
+                        </div>
+                        <span class="text-[9px] text-slate-400">قضية رقم 88/2026</span>
+                    </div>
+                    <div class="space-y-2 text-[11px] font-mono text-slate-300 leading-relaxed">
+                        <p class="opacity-50">> جاري قراءة 120 صفحة من تحقيقات النيابة...</p>
+                        <p class="text-white">> <span class="text-red-400 font-bold">تنبيه:</span> تم اكتشاف تعارض في أقوال الشاهد الثاني (ص 43) مع أقواله في محضر جمع الاستدلالات.</p>
+                        <p class="opacity-75">> تم استخراج موعد جلسة الخبراء المذكور بالملف.</p>
+                        <p class="text-gold font-bold">> جاهز لصياغة مسودة رد على تقرير الخبير.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Columns Layout on Desktop -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left/Top: Today's Court Sessions (High Priority for Lawyers) -->
+            <div class="lg:col-span-1 space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-bold text-lg text-navy flex items-center gap-2">
+                        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        جلسات اليوم
+                    </h3>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-red-100 p-4 relative overflow-hidden">
+                    <div class="w-1 h-full bg-red-500 absolute right-0 top-0"></div>
+                    <div class="pr-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold bg-red-100 text-red-700 px-2 py-1 rounded">10:00 صباحاً</span>
+                            <span class="text-xs font-bold text-slate-500">محكمة الاستئناف</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-1">قضية تعويض (رقم 451/2026)</h4>
+                        <p class="text-xs text-slate-500 mb-3">الموكل: شركة النور للمقاولات</p>
+                        <button class="w-full bg-slate-50 hover:bg-slate-100 text-navy text-xs font-bold py-2 rounded-lg border border-slate-200 transition-colors">
+                            تحديث حالة الجلسة
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 relative overflow-hidden">
+                    <div class="w-1 h-full bg-gold absolute right-0 top-0"></div>
+                    <div class="pr-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold bg-amber-100 text-amber-700 px-2 py-1 rounded">01:30 ظهراً</span>
+                            <span class="text-xs font-bold text-slate-500">محكمة الأسرة</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-1">دعوى نفقة (رقم 112/2026)</h4>
+                        <p class="text-xs text-slate-500">الموكل: سارة أحمد</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right/Bottom: Legal Task Management -->
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-bold text-lg text-navy flex items-center gap-2">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        مهام مرتبطة بالقضايا
+                    </h3>
+                    <div class="flex gap-2">
+                        <span class="text-xs font-bold text-slate-500 cursor-pointer hover:text-navy">الكل</span>
+                        <span class="text-xs font-bold text-gold cursor-pointer bg-gold/10 px-2 py-0.5 rounded">قيد التنفيذ</span>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    
+                    <!-- Task Item 1 -->
+                    <div class="p-4 border-b border-slate-100 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+                        <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-navy focus:ring-navy cursor-pointer">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-slate-800 text-sm">صياغة مذكرة دفاع (رد على الخبير)</h4>
+                                <span class="bg-red-100 text-red-600 text-[10px] font-bold px-2 py-0.5 rounded-full">عاجل: غداً</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-[11px] font-bold text-navy bg-navy/5 border border-navy/10 px-2 py-0.5 rounded flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                                    قضية عمالية 88/2026
+                                </span>
+                                <span class="text-[11px] text-slate-500">أحمد محمود</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Item 2 -->
+                    <div class="p-4 border-b border-slate-100 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+                        <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-navy focus:ring-navy cursor-pointer">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-slate-800 text-sm">استخراج صيغة تنفيذية للحكم</h4>
+                                <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">خلال 3 أيام</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-[11px] font-bold text-navy bg-navy/5 border border-navy/10 px-2 py-0.5 rounded flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                                    مدني كلي 105
+                                </span>
+                                <span class="text-[11px] text-slate-500">مجموعة السعد</span>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Task Item 3 -->
+                     <div class="p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+                        <input type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-navy focus:ring-navy cursor-pointer" checked>
+                        <div class="flex-1 opacity-60">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-slate-500 text-sm line-through">دفع رسوم الخبير بالمحكمة</h4>
+                                <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">مكتمل</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                                    نزاع عقاري 44
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 w-full bg-white border-t border-slate-200 flex justify-around p-3 pb-safe z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+        <a href="#" class="flex flex-col items-center gap-1 text-navy">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+            <span class="text-[10px] font-bold">الرئيسية</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400 hover:text-navy transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            <span class="text-[10px] font-bold">المهام</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400 hover:text-navy transition-colors relative">
+            <div class="absolute -top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></div>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span class="text-[10px] font-bold">الجلسات</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400 hover:text-navy transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            <span class="text-[10px] font-bold">القضايا</span>
+        </a>
+    </nav>
+
+    <!-- Floating Action Button (Mobile) -->
+    <button class="md:hidden fixed bottom-20 left-4 w-14 h-14 bg-gold text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform z-50 border-4 border-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+    </button>
+
+</body>
+</html>
